@@ -1,7 +1,7 @@
 ---
-import { mdiArrowRight } from '@mdi/js'
+import { mdiArrowRight, mdiEmailOutline, mdiSend } from '@mdi/js'
 import Icon from '@/components/Icon.astro'
-import { discordLink, issuesLink } from '@/config'
+import { discordLink, EMAIL, issuesLink } from '@/config'
 import Layout from '../layouts/Layout.astro'
 
 // Shown under the join button so people can type it in on another device
@@ -13,7 +13,8 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		<header>
 			<h1>Get in touch</h1>
 			<p class='lede'>
-				Jellify is built by volunteers, and the best place to reach us is our Discord server.
+				Jellify is built by volunteers, and the best place to reach us is our Discord server. You can also send
+				us a message below.
 			</p>
 		</header>
 
@@ -30,6 +31,41 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 			</p>
 		</section>
 
+		<section class='email glass' aria-labelledby='email-heading'>
+			<Icon path={mdiEmailOutline} />
+			<h2 id='email-heading'>Send us a message</h2>
+			<p>It goes straight to our inbox. We read everything and usually reply within a few days.</p>
+
+			<form method='post' action='/api/contact' data-email={EMAIL}>
+				<label>
+					Name
+					<input name='name' autocomplete='name' maxlength='100' required />
+				</label>
+				<label>
+					Email
+					<input name='email' type='email' autocomplete='email' maxlength='254' required />
+				</label>
+				<label>
+					Message
+					<textarea name='message' rows='6' maxlength='5000' required></textarea>
+				</label>
+				<!-- Hidden from people, so anything typed here came from a bot -->
+				<label class='trap' aria-hidden='true'>
+					Website
+					<input name='website' tabindex='-1' autocomplete='off' />
+				</label>
+				<button class='send glass-tinted' type='submit'>
+					Send
+					<Icon path={mdiSend} />
+				</button>
+				<p class='status' role='status'></p>
+			</form>
+
+			<p class='address'>
+				Or email us directly at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+			</p>
+		</section>
+
 		<section class='other' aria-labelledby='other-heading'>
 			<h2 id='other-heading'>Bugs and feature requests</h2>
 			<a class='glass' href={issuesLink.href}>
@@ -42,6 +78,49 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		</section>
 	</main>
 </Layout>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.email form')!
+	const status = form.querySelector<HTMLElement>('.status')!
+	const button = form.querySelector<HTMLButtonElement>('button')!
+	const SENT = 'Thanks! Your message is on its way.'
+	const FAILED = `Your message couldn't be sent. Please try again, or email ${form.dataset.email}.`
+
+	function show(message: string, ok: boolean) {
+		status.textContent = message
+		status.classList.toggle('error', !ok)
+		// Restarts the animation so a repeated message still fades in or shakes
+		status.style.animation = 'none'
+		void status.offsetWidth
+		status.style.animation = ''
+	}
+
+	// Without JavaScript the form posts normally and the Worker redirects back here with the result
+	const result = new URLSearchParams(location.search).get('status')
+	if (result === 'sent') show(SENT, true)
+	if (result === 'error') show(FAILED, false)
+
+	form.addEventListener('submit', async (event) => {
+		event.preventDefault()
+		button.disabled = true
+		show('Sending…', true)
+		try {
+			const response = await fetch(form.action, {
+				method: 'POST',
+				headers: { Accept: 'application/json' },
+				body: new FormData(form),
+			})
+			const body: { ok: boolean; error?: string } = await response.json()
+			if (!body.ok) throw new Error(body.error)
+			form.reset()
+			show(SENT, true)
+		} catch (error) {
+			show(error instanceof Error && error.message ? error.message : FAILED, false)
+		} finally {
+			button.disabled = false
+		}
+	})
+</script>
 
 <style>
 	main {
@@ -119,6 +198,183 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		border-radius: var(--radius-full);
 		background-color: var(--background-50);
 		color: var(--color);
+	}
+
+	/* Email */
+
+	.email {
+		margin-top: 1.5rem;
+		padding: 2rem 1.5rem;
+		border-radius: var(--radius-card);
+		text-align: center;
+	}
+
+	.email > :global(.icon) {
+		width: 3rem;
+		height: 3rem;
+		color: var(--primary);
+	}
+
+	.email h2 {
+		margin-top: 0.5rem;
+		font-size: 1.5rem;
+	}
+
+	.email > p {
+		margin: 0.5rem auto 0;
+		max-width: 28rem;
+		color: var(--neutral);
+	}
+
+	form {
+		display: grid;
+		gap: 1rem;
+		margin: 1.5rem 0 0;
+		text-align: left;
+	}
+
+	label {
+		display: grid;
+		gap: 0.375rem;
+		font-weight: 700;
+	}
+
+	/* Single-line fields are pills; the message box keeps softer corners so its text has room */
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.625rem 1rem;
+		border: 1px solid var(--glass-edge);
+		border-radius: var(--radius-full);
+		background-color: var(--glass-background);
+		box-shadow: inset 0 1px 3px rgba(12, 6, 34, 0.12);
+		color: var(--color);
+		font: inherit;
+		font-weight: 400;
+		transition: border-color 150ms ease, box-shadow 150ms ease;
+	}
+
+	textarea {
+		border-radius: var(--radius-inner);
+		resize: vertical;
+	}
+
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: none;
+		border-color: var(--primary);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+	}
+
+	.trap {
+		position: absolute;
+		left: -9999px;
+	}
+
+	.send {
+		justify-self: center;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+		padding: 0.75rem 1.75rem;
+		border-radius: var(--radius-full);
+		color: var(--background);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.send:hover:not(:disabled),
+	.send:focus-visible {
+		transform: scale(1.03);
+	}
+
+	.send:active:not(:disabled) {
+		transform: scale(0.98);
+	}
+
+	.send:disabled {
+		opacity: 0.6;
+		cursor: progress;
+	}
+
+	.email .status {
+		margin: 0 auto;
+		text-align: center;
+		color: var(--primary);
+		font-weight: 600;
+		animation: fade-in 200ms ease-out;
+	}
+
+	.email .status:empty {
+		display: none;
+	}
+
+	/* "Sending…" gently fades in and out until the request finishes */
+	form:has(.send:disabled) .status {
+		animation:
+			fade-in 200ms ease-out,
+			breathe 1.2s ease-in-out 200ms infinite;
+	}
+
+	.email .status.error {
+		color: var(--danger);
+		animation: shake 500ms ease-in-out;
+	}
+
+	.email .address {
+		margin-top: 1.5rem;
+		font-size: 0.9375rem;
+	}
+
+	.address a {
+		color: var(--primary);
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes breathe {
+		50% {
+			opacity: 0.5;
+		}
+	}
+
+	@keyframes shake {
+		0%,
+		100% {
+			transform: translateX(0);
+		}
+		15% {
+			transform: translateX(-6px);
+		}
+		35% {
+			transform: translateX(5px);
+		}
+		55% {
+			transform: translateX(-3px);
+		}
+		75% {
+			transform: translateX(2px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		input,
+		textarea {
+			transition: none;
+		}
+
+		.send,
+		.email .status {
+			transition: none;
+			animation: none !important;
+			transform: none !important;
+		}
 	}
 
 	/* Other channels */

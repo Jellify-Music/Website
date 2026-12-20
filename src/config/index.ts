@@ -11,6 +11,9 @@ export const RELEASES_LINK = `${GITHUB_LINK}/releases/latest`
 
 export const DISCORD_LINK = 'https://discord.gg/yf8fBatktn'
 
+// Our public inbox, where the contact form's messages land (see worker/index.ts)
+export const EMAIL = 'hello@jellify.app'
+
 export const navLinks: Link[] = [
 	{
 		label: 'Blog',
