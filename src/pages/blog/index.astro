@@ -17,7 +17,7 @@ const posts = await getPosts()
 				{
 					posts.map((post) => (
 						<li>
-							<a class='post' href={`/blog/${post.id}`}>
+							<a class='post glass' href={`/blog/${post.id}`}>
 								<time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
 								<h2>{post.data.title}</h2>
 								<p>{getPostSnippet(post)}</p>
@@ -76,14 +76,23 @@ const posts = await getPosts()
 		display: block;
 		color: var(--color);
 		text-decoration: none;
-		border: 2px solid var(--border-color);
-		border-radius: 7px;
-		padding: 1rem 1.25rem;
+		border-radius: var(--radius-card);
+		padding: 1.25rem 1.5rem;
 	}
 
-	.post:hover,
-	.post:focus-visible {
-		border-color: var(--primary);
+	/* Cards are too big to grow like a button, so they lift their arrow instead */
+	.post.glass:hover,
+	.post.glass:focus-visible {
+		transform: none;
+	}
+
+	.more {
+		transition: transform 150ms ease;
+	}
+
+	.post:hover .more,
+	.post:focus-visible .more {
+		transform: translateX(4px);
 	}
 
 	time {
@@ -106,5 +115,11 @@ const posts = await getPosts()
 		margin-top: 0.75rem;
 		font-weight: 600;
 		color: var(--primary);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.more {
+			transition: none;
+		}
 	}
 </style>

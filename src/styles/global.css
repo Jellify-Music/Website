@@ -1,4 +1,64 @@
 /**
+ * Allo, the Jellify app's default font (App/assets/fonts, SIL Open Font License: /fonts/Allo.LICENSE).
+ * Browsers only download the weights a page actually uses
+ */
+@font-face {
+	font-family: 'Allo';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/Allo-Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Allo';
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/Allo-Oblique.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Allo';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/Allo-Medium.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Allo';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/Allo-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Allo';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/Allo-Bold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Allo';
+	font-style: normal;
+	font-weight: 800;
+	font-display: swap;
+	src: url('/fonts/Allo-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Allo';
+	font-style: normal;
+	font-weight: 900;
+	font-display: swap;
+	src: url('/fonts/Allo-Black.woff2') format('woff2');
+}
+
+/**
  * Mirrors the "haze" preset from the Jellify app's Tamagui config
  * (App/src/configs/tamagui.config.ts) so the site and app stay visually consistent
  */
@@ -19,7 +79,23 @@
 	--neutral: #77748e;
 	--translucent: rgba(255, 255, 255, 0.75);
 
-	--font-family: 'Figtree Variable', system-ui, sans-serif;
+	/* Where the logo's teal (#00dbb9) meets its purple (#7317ff) */
+	--logo-blue: #3a79dc;
+
+	--font-family: 'Allo', system-ui, sans-serif;
+
+	/* Pills for anything you press, softer corners for things that hold content */
+	--radius-full: 999px;
+	--radius-card: 1.5rem;
+	--radius-inner: 0.75rem;
+
+	/* Liquid Glass, as the app draws it on buttons, the tab bar and the miniplayer */
+	--glass-background: rgba(255, 255, 255, 0.55);
+	--glass-tint: color-mix(in srgb, var(--primary) 82%, transparent);
+	--glass-edge: rgba(255, 255, 255, 0.7);
+	--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+	--glass-shadow: 0 10px 30px -14px rgba(12, 6, 34, 0.35);
+	--glass-blur: blur(24px) saturate(180%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +111,11 @@
 		--danger: #ff066f;
 		--warning: #ff6625;
 		--translucent: rgba(0, 0, 0, 0.5);
+
+		--glass-background: rgba(40, 38, 48, 0.5);
+		--glass-edge: rgba(255, 255, 255, 0.14);
+		--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+		--glass-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
 	}
 }
 
@@ -50,6 +131,70 @@ body {
 	color: var(--color);
 	font-family: var(--font-family);
 	line-height: 1.5;
+	/* A soft wash of the app icon's colours, like the player's blurred artwork, so the glass has something to show through */
+	background-image:
+		radial-gradient(60rem 40rem at 10% -10%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%),
+		radial-gradient(50rem 36rem at 95% 15%, color-mix(in srgb, var(--success) 16%, transparent), transparent 70%),
+		radial-gradient(60rem 40rem at 50% 110%, color-mix(in srgb, var(--logo-blue) 18%, transparent), transparent 70%);
+	background-attachment: fixed;
+	min-height: 100vh;
+}
+
+/**
+ * Liquid Glass surfaces. `.glass` is the plain material, `.glass-tinted` the primary-coloured one the app uses
+ * for themed buttons. Both also work as a recipe inside scoped styles through the --glass-* variables
+ */
+.glass,
+.glass-tinted {
+	-webkit-backdrop-filter: var(--glass-blur);
+	backdrop-filter: var(--glass-blur);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.glass {
+	background-color: var(--glass-background);
+}
+
+.glass-tinted {
+	background-color: var(--glass-tint);
+	color: var(--background);
+}
+
+/* Pressable glass grows slightly, like interactive glass in the app */
+a.glass,
+a.glass-tinted,
+button.glass,
+button.glass-tinted {
+	transition: transform 150ms ease, background-color 150ms ease;
+}
+
+a.glass:hover,
+a.glass-tinted:hover,
+a.glass:focus-visible,
+a.glass-tinted:focus-visible {
+	transform: scale(1.03);
+}
+
+a.glass:active,
+a.glass-tinted:active {
+	transform: scale(0.98);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.glass,
+	.glass-tinted {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.glass {
+		background-color: var(--background);
+	}
+
+	.glass-tinted {
+		background-color: var(--primary);
+	}
 }
 
 html {
@@ -59,5 +204,142 @@ html {
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+
+	a.glass,
+	a.glass-tinted {
+		transition: none;
+	}
+
+	a.glass:hover,
+	a.glass-tinted:hover,
+	a.glass:focus-visible,
+	a.glass-tinted:focus-visible,
+	a.glass:active,
+	a.glass-tinted:active {
+		transform: none;
+	}
+}
+
+/**
+ * The support card at the end of blog posts (src/content/partials/support.md). It's raw HTML inside markdown,
+ * so it's styled here rather than in a component
+ */
+.support {
+	margin-top: 3rem;
+}
+
+.support .support-inner {
+	position: relative;
+	padding: 2rem 1.5rem;
+	border: none;
+	border-radius: var(--radius-card);
+	text-align: center;
+}
+
+/* A gradient edge in the app icon's teal-to-purple, drawn as a ring so the glass inside stays see-through */
+.support .support-inner::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	padding: 2px;
+	border-radius: inherit;
+	background: linear-gradient(100deg, var(--success), var(--primary));
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask:
+		linear-gradient(#000 0 0) content-box exclude,
+		linear-gradient(#000 0 0);
+	pointer-events: none;
+}
+
+.support .support-heart {
+	width: 2.5rem;
+	height: 2.5rem;
+	fill: var(--danger);
+}
+
+.support .support-heading {
+	margin: 0.5rem 0 0;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.support .support-message {
+	margin: 0.5rem auto 0;
+	max-width: 28rem;
+	color: var(--neutral);
+}
+
+.support .support-links {
+	margin-top: 1.5rem;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+.support .support-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.5rem;
+	border-radius: var(--radius-full);
+	color: var(--background);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.support .support-links .icon {
+	width: 1.25em;
+	height: 1.25em;
+	fill: currentColor;
+}
+
+.support .support-perks {
+	margin: 1.5rem auto 0;
+	max-width: 30rem;
+	font-size: 0.875rem;
+	color: var(--neutral);
+}
+
+/**
+ * Page changes animate like the iOS 26 tab bar: the selected-tab pill (`.indicator` in Navbar.astro) slides to
+ * the new tab with a little spring, swelling like a glass lens on the way, while the page underneath crossfades.
+ * Browsers without cross-document view transitions (Firefox for now) just change pages as before
+ */
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-group(tab-indicator) {
+	animation-duration: 480ms;
+	/* Overshoots slightly before settling, like a spring */
+	animation-timing-function: cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+::view-transition-image-pair(tab-indicator) {
+	animation: tab-lens 480ms ease-in-out;
+}
+
+@keyframes tab-lens {
+	50% {
+		transform: scale(1.12, 1.2);
+	}
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-image-pair(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
 }

@@ -17,11 +17,11 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 			</p>
 		</header>
 
-		<section class='discord' aria-labelledby='discord-heading'>
+		<section class='discord glass' aria-labelledby='discord-heading'>
 			<Icon path={discordLink.icon} />
 			<h2 id='discord-heading'>Join us on {discordLink.label}</h2>
 			<p>{discordLink.description}</p>
-			<a class='join' href={discordLink.href}>
+			<a class='join glass-tinted' href={discordLink.href}>
 				Join the server
 				<Icon path={mdiArrowRight} />
 			</a>
@@ -32,7 +32,7 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 
 		<section class='other' aria-labelledby='other-heading'>
 			<h2 id='other-heading'>Bugs and feature requests</h2>
-			<a href={issuesLink.href}>
+			<a class='glass' href={issuesLink.href}>
 				<Icon path={issuesLink.icon} />
 				<span>
 					<strong>{issuesLink.label}</strong>
@@ -75,7 +75,7 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 	.discord {
 		margin-top: 2.5rem;
 		padding: 2rem 1.5rem;
-		border-radius: 14px;
+		border-radius: var(--radius-card);
 		text-align: center;
 	}
 
@@ -101,17 +101,11 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		align-items: center;
 		gap: 0.5rem;
 		margin-top: 1.5rem;
-		padding: 0.75rem 1.5rem;
-		border-radius: 4px;
-		background-color: var(--primary);
+		padding: 0.75rem 1.75rem;
+		border-radius: var(--radius-full);
 		color: var(--background);
 		font-weight: 700;
 		text-decoration: none;
-	}
-
-	.join:hover,
-	.join:focus-visible {
-		box-shadow: 0 0px 24px -8px var(--border-color);
 	}
 
 	.discord .invite {
@@ -121,8 +115,8 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 
 	code {
 		font-size: 0.9em;
-		padding: 0.1em 0.3em;
-		border-radius: 4px;
+		padding: 0.1em 0.5em;
+		border-radius: var(--radius-full);
 		background-color: var(--background-50);
 		color: var(--color);
 	}
@@ -140,14 +134,8 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		gap: 1rem;
 		color: var(--color);
 		text-decoration: none;
-		border: 2px solid var(--border-color);
-		border-radius: 14px;
+		border-radius: var(--radius-card);
 		padding: 1rem 1.25rem;
-	}
-
-	.other a:hover,
-	.other a:focus-visible {
-		border-color: var(--primary);
 	}
 
 	.other a :global(.icon) {
@@ -167,9 +155,4 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		color: var(--neutral);
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.join {
-			transition: none;
-		}
-	}
 </style>
