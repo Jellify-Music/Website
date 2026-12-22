@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets'
 import {
 	mdiAlbum,
 	mdiArrowRight,
@@ -10,9 +9,10 @@ import {
 	mdiShieldCheckOutline,
 	mdiShuffleVariant,
 } from '@mdi/js'
-import homeScreenshot from '@/assets/screenshots/home.png'
-import playerScreenshot from '@/assets/screenshots/player.png'
+import homeScreenshot from '@/assets/screenshots/iphone-home.png'
+import playerScreenshot from '@/assets/screenshots/pixel-player.png'
 import Icon from '@/components/Icon.astro'
+import Phone from '@/components/Phone.astro'
 import { alternativeDownloads, GITHUB_LINK, navLinks, storeLinks } from '@/config'
 import { formatPostDate, getPosts } from '@/config/blog'
 import Layout from '../layouts/Layout.astro'
@@ -72,8 +72,8 @@ const features = [
 	<main>
 		<section class='hero'>
 			<div class='hero-copy'>
-				<p class='eyebrow'>Free and open source</p>
-				<h1>A music player for <span>Jellyfin</span></h1>
+				<p class='eyebrow'>A free, open source player for Jellyfin</p>
+				<h1>Your music, <span>tangible</span></h1>
 				<p class='lede'>
 					Jellify brings your self-hosted music library to iOS and Android with an interface that feels
 					right at home next to the big streaming apps.
@@ -102,21 +102,15 @@ const features = [
 			</div>
 
 			<div class='screenshots'>
-				<Image
-					class='phone back'
+				<Phone
+					device='iphone'
 					src={homeScreenshot}
-					alt='The Jellify home screen showing recent artists, recently played albums, and most played artists'
-					widths={[240, 480]}
-					sizes='15rem'
-					loading='eager'
+					alt='Jellify on an iPhone: the home screen with recent artists, recently played music, and playlists'
 				/>
-				<Image
-					class='phone front'
+				<Phone
+					device='pixel'
 					src={playerScreenshot}
-					alt='The Jellify now playing screen with album artwork and playback controls'
-					widths={[260, 520]}
-					sizes='16.25rem'
-					loading='eager'
+					alt='Jellify on a Pixel 9 Pro: the now playing screen with album artwork and playback controls'
 				/>
 			</div>
 		</section>
@@ -250,7 +244,7 @@ const features = [
 
 	.hero {
 		display: grid;
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
 		gap: 3rem;
 		padding: 3rem 0 4rem;
@@ -321,32 +315,14 @@ const features = [
 	}
 
 	.screenshots {
-		position: relative;
+		/* Lets the phones shrink to share narrow screens */
+		min-width: 0;
 		display: flex;
 		justify-content: center;
-		align-items: flex-end;
-		padding: 0 1rem;
-	}
-
-	.screenshots :global(.phone) {
-		width: 15rem;
-		max-width: 46%;
-		height: auto;
-		border-radius: 1.75rem;
-		/* Device bezel stays dark in both themes, like the phone it frames */
-		border: 2px solid var(--border-color);
-		box-shadow: 0 24px 48px -24px rgba(12, 6, 34, 0.6);
-	}
-
-	.screenshots :global(.phone.back) {
-		transform: rotate(-6deg) translateX(1.5rem);
-		opacity: 0.9;
-	}
-
-	.screenshots :global(.phone.front) {
-		width: 16.25rem;
-		position: relative;
-		transform: rotate(3deg) translateX(-1.5rem) translateY(1.5rem);
+		align-items: center;
+		gap: clamp(0.75rem, 3vw, 1.5rem);
+		/* Room for the frames, which are drawn outside the screens */
+		padding: 0 0.25rem;
 	}
 
 	/* Features */

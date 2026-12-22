@@ -1,0 +1,141 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+interface Props {
+	device: 'iphone' | 'pixel'
+	src: ImageMetadata
+	alt: string
+}
+
+// An iPhone Pro or a Pixel 9 Pro drawn in CSS around a full-screen screenshot
+const { device, src, alt } = Astro.props
+---
+
+<div class:list={['phone', device]}>
+	<div class='screen'>
+		<Image src={src} alt={alt} widths={[240, 480, 720]} sizes='15rem' loading='eager' />
+		<span class='camera'></span>
+	</div>
+	<span class='button first'></span>
+	<span class='button second'></span>
+	<span class='button third'></span>
+</div>
+
+<style>
+	/* Everything is sized in cqw, so the hardware scales with the phone */
+	.phone {
+		position: relative;
+		container-type: inline-size;
+		flex: 0 1 15rem;
+		min-width: 0;
+	}
+
+	.screen {
+		position: relative;
+		overflow: hidden;
+		border: 2.6cqw solid #050506;
+		/* The metal band around the glass. It stays dark in both themes, like the real thing */
+		box-shadow:
+			0 0 0 1.3cqw var(--band),
+			0 0 0 1.7cqw var(--band-edge),
+			0 2rem 3.5rem -1.25rem rgba(12, 6, 34, 0.65);
+	}
+
+	.screen :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.camera {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		background: #000;
+		border-radius: 999px;
+	}
+
+	.button {
+		position: absolute;
+		z-index: -1;
+		width: 2cqw;
+		background: var(--band-edge);
+		border-radius: 0.8cqw;
+	}
+
+	.iphone {
+		--band: #55525c;
+		--band-edge: #8b8794;
+	}
+
+	.iphone .screen {
+		border-radius: 16cqw;
+	}
+
+	/* Dynamic Island */
+	.iphone .camera {
+		top: 3.1cqw;
+		width: 27cqw;
+		height: 8cqw;
+	}
+
+	/* Action button and volume on the left, side button on the right */
+	.iphone .button {
+		left: -2.7cqw;
+	}
+
+	.iphone .first {
+		top: 36cqw;
+		height: 7cqw;
+	}
+
+	.iphone .second {
+		top: 50cqw;
+		height: 26cqw;
+	}
+
+	.iphone .third {
+		left: auto;
+		right: -2.7cqw;
+		top: 56cqw;
+		height: 22cqw;
+	}
+
+	.pixel {
+		--band: #3a3b3e;
+		--band-edge: #77797d;
+	}
+
+	.pixel .screen {
+		border-radius: 13cqw;
+	}
+
+	/* Punch-hole camera */
+	.pixel .camera {
+		top: 3.6cqw;
+		width: 5.6cqw;
+		height: 5.6cqw;
+		/* A faint lens ring, or the hole disappears into dark screenshots */
+		box-shadow: inset 0 0 0 0.5cqw #26272b;
+	}
+
+	/* Power above volume, both on the right */
+	.pixel .button {
+		right: -2.7cqw;
+	}
+
+	.pixel .first {
+		top: 52cqw;
+		height: 13cqw;
+	}
+
+	.pixel .second {
+		top: 74cqw;
+		height: 27cqw;
+	}
+
+	.pixel .third {
+		display: none;
+	}
+</style>
