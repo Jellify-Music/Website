@@ -21,10 +21,10 @@ const background = Buffer.from(`
 	<rect width="100%" height="100%" fill="url(#glow)" />
 	<g font-family="Figtree, Helvetica Neue, Helvetica, Arial, sans-serif" fill="#ffffff">
 		<text x="180" y="172" font-size="64" font-weight="800">Jellify</text>
-		<text x="80" y="300" font-size="52" font-weight="700">A music player</text>
-		<text x="80" y="365" font-size="52" font-weight="700">for <tspan fill="#887bff">Jellyfin</tspan></text>
-		<text x="80" y="450" font-size="28" fill="#c9c6d6">Free and open source for iOS and Android</text>
-		<text x="80" y="495" font-size="28" fill="#c9c6d6">CarPlay · Android Auto · Google Cast · Offline</text>
+		<text x="80" y="300" font-size="52" font-weight="700">Your music,</text>
+		<text x="80" y="365" font-size="52" font-weight="700" fill="#887bff">tangible</text>
+		<text x="80" y="450" font-size="28" fill="#c9c6d6">A free, open source player for Jellyfin</text>
+		<text x="80" y="495" font-size="28" fill="#c9c6d6">iOS · Android · CarPlay · Android Auto</text>
 	</g>
 </svg>`)
 
@@ -32,11 +32,11 @@ const logo = await sharp('public/jellifyGradient.svg', { density: 300 }).resize(
 
 // Round the screenshot's corners so it reads as a phone
 const phoneWidth = 300
-const phoneHeight = Math.round((phoneWidth * 2868) / 1320)
+const phoneHeight = Math.round((phoneWidth * 2424) / 1080)
 const mask = Buffer.from(
 	`<svg width="${phoneWidth}" height="${phoneHeight}"><rect width="100%" height="100%" rx="36" /></svg>`,
 )
-const phone = await sharp('src/assets/screenshots/player.png')
+const phone = await sharp('src/assets/screenshots/pixel-player.png')
 	.resize(phoneWidth, phoneHeight)
 	.composite([{ input: mask, blend: 'dest-in' }])
 	.png()
