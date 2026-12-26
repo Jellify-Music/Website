@@ -26,15 +26,18 @@ const description = getPostSnippet(post)
 		image: new URL('/og.png', Astro.site).href,
 		author: { '@type': 'Organization', name: 'Jellify', url: Astro.site?.href },
 		publisher: { '@type': 'Organization', name: 'Jellify', url: Astro.site?.href },
-	}}
->
+	}}>
 	<main>
 		<article>
-			<a class='back glass' href='/blog'>← Blog</a>
+			<a class='back glass' href='/blog'>
+				← Blog
+			</a>
 
 			<h1>{post.data.title}</h1>
 			<p class='meta'>
-				<time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+				<time datetime={post.data.date.toISOString()}>
+					{formatPostDate(post.data.date)}
+				</time>
 			</p>
 
 			<Content />

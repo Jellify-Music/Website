@@ -40,7 +40,11 @@ async function handleContact(request: Request, env: Env): Promise<Result> {
 	if (!name || !email || !message) {
 		return { ok: false, error: 'Please fill in your name, email, and message.' }
 	}
-	if (name.length > LIMITS.name || email.length > LIMITS.email || message.length > LIMITS.message) {
+	if (
+		name.length > LIMITS.name ||
+		email.length > LIMITS.email ||
+		message.length > LIMITS.message
+	) {
 		return { ok: false, error: 'One of those fields is too long.' }
 	}
 	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

@@ -15,18 +15,16 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 		</a>
 
 		<ul>
-			{
-				navLinks.map((link) => (
-					<li>
-						<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-							{/* Slides between tabs when you change pages; see the view transition in global.css */}
-							{isCurrent(link.href) && <span class='indicator' aria-hidden='true' />}
-							<Icon path={link.icon} />
-							<span>{link.label}</span>
-						</a>
-					</li>
-				))
-			}
+			{navLinks.map((link) => (
+				<li>
+					<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+						{/* Slides between tabs when you change pages; see the view transition in global.css */}
+						{isCurrent(link.href) && <span class='indicator' aria-hidden='true' />}
+						<Icon path={link.icon} />
+						<span>{link.label}</span>
+					</a>
+				</li>
+			))}
 		</ul>
 	</nav>
 </header>
@@ -87,7 +85,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 	ul a {
 		font-weight: 600;
 		padding: 0.5rem 0.875rem;
-		transition: background-color 150ms ease, color 150ms ease;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
 	}
 
 	ul a:hover,
