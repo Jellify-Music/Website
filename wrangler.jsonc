@@ -8,7 +8,7 @@
 	"main": "./worker/index.ts",
 	"compatibility_date": "2026-10-01",
 	"observability": {
-		"enabled": true
+		"enabled": true,
 	},
 	/**
 	 * The site is static, so the Worker only runs for the contact form's endpoint and everything else is served
@@ -19,12 +19,14 @@
 		"directory": "./dist",
 		"not_found_handling": "404-page",
 		"binding": "ASSETS",
-		"run_worker_first": ["/api/*"]
+		"run_worker_first": ["/api/*"],
 	},
 	/**
 	 * Sends contact form messages to hello@jellify.app through Cloudflare Email Service. The sender, contact@jellify.app,
 	 * needs jellify.app onboarded as a sending domain; that only adds SPF and DKIM records, so Google Workspace keeps the MX
 	 * https://developers.cloudflare.com/email-service/
 	 */
-	"send_email": [{ "name": "CONTACT_EMAIL", "allowed_destination_addresses": ["hello@jellify.app"] }]
+	"send_email": [
+		{ "name": "CONTACT_EMAIL", "allowed_destination_addresses": ["hello@jellify.app"] },
+	],
 }

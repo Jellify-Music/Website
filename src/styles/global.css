@@ -93,7 +93,8 @@
 	--glass-background: rgba(255, 255, 255, 0.55);
 	--glass-tint: color-mix(in srgb, var(--primary) 82%, transparent);
 	--glass-edge: rgba(255, 255, 255, 0.7);
-	--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+	--glass-highlight:
+		inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
 	--glass-shadow: 0 10px 30px -14px rgba(12, 6, 34, 0.35);
 	--glass-blur: blur(24px) saturate(180%);
 }
@@ -114,7 +115,8 @@
 
 		--glass-background: rgba(40, 38, 48, 0.5);
 		--glass-edge: rgba(255, 255, 255, 0.14);
-		--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+		--glass-highlight:
+			inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 		--glass-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
 	}
 }
@@ -133,9 +135,21 @@ body {
 	line-height: 1.5;
 	/* A soft wash of the app icon's colours, like the player's blurred artwork, so the glass has something to show through */
 	background-image:
-		radial-gradient(60rem 40rem at 10% -10%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%),
-		radial-gradient(50rem 36rem at 95% 15%, color-mix(in srgb, var(--success) 16%, transparent), transparent 70%),
-		radial-gradient(60rem 40rem at 50% 110%, color-mix(in srgb, var(--logo-blue) 18%, transparent), transparent 70%);
+		radial-gradient(
+			60rem 40rem at 10% -10%,
+			color-mix(in srgb, var(--primary) 22%, transparent),
+			transparent 70%
+		),
+		radial-gradient(
+			50rem 36rem at 95% 15%,
+			color-mix(in srgb, var(--success) 16%, transparent),
+			transparent 70%
+		),
+		radial-gradient(
+			60rem 40rem at 50% 110%,
+			color-mix(in srgb, var(--logo-blue) 18%, transparent),
+			transparent 70%
+		);
 	background-attachment: fixed;
 	min-height: 100vh;
 }
@@ -166,7 +180,9 @@ a.glass,
 a.glass-tinted,
 button.glass,
 button.glass-tinted {
-	transition: transform 150ms ease, background-color 150ms ease;
+	transition:
+		transform 150ms ease,
+		background-color 150ms ease;
 }
 
 a.glass:hover,

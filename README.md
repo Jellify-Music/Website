@@ -18,13 +18,13 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Project Structure
 
-| Path                    | What's there                                                                |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `src/pages/`            | File-based routes. `index.astro` is `/`, `404.astro` is the not-found page  |
-| `src/layouts/`          | The shared HTML shell                                                       |
-| `src/styles/global.css` | Theme colors and base styles, mirroring the Jellify app's "purple" theme    |
-| `public/`               | Static assets served as-is                                                  |
-| `wrangler.jsonc`        | Cloudflare Workers configuration                                            |
+| Path                    | What's there                                                               |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `src/pages/`            | File-based routes. `index.astro` is `/`, `404.astro` is the not-found page |
+| `src/layouts/`          | The shared HTML shell                                                      |
+| `src/styles/global.css` | Theme colors and base styles, mirroring the Jellify app's "purple" theme   |
+| `public/`               | Static assets served as-is                                                 |
+| `wrangler.jsonc`        | Cloudflare Workers configuration                                           |
 
 Light and dark themes follow the visitor's system preference.
 

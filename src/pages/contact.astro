@@ -13,8 +13,8 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		<header>
 			<h1>Get in touch</h1>
 			<p class='lede'>
-				Jellify is built by volunteers, and the best place to reach us is our Discord server. You can also send
-				us a message below.
+				Jellify is built by volunteers, and the best place to reach us is our Discord
+				server. You can also send us a message below.
 			</p>
 		</header>
 
@@ -34,7 +34,10 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		<section class='email glass' aria-labelledby='email-heading'>
 			<Icon path={mdiEmailOutline} />
 			<h2 id='email-heading'>Send us a message</h2>
-			<p>It goes straight to our inbox. We read everything and usually reply within a few days.</p>
+			<p>
+				It goes straight to our inbox. We read everything and usually reply within a few
+				days.
+			</p>
 
 			<form method='post' action='/api/contact' data-email={EMAIL}>
 				<label>
@@ -43,7 +46,13 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 				</label>
 				<label>
 					Email
-					<input name='email' type='email' autocomplete='email' maxlength='254' required />
+					<input
+						name='email'
+						type='email'
+						autocomplete='email'
+						maxlength='254'
+						required
+					/>
 				</label>
 				<label>
 					Message
@@ -251,7 +260,9 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		color: var(--color);
 		font: inherit;
 		font-weight: 400;
-		transition: border-color 150ms ease, box-shadow 150ms ease;
+		transition:
+			border-color 150ms ease,
+			box-shadow 150ms ease;
 	}
 
 	textarea {
@@ -410,5 +421,4 @@ const inviteUrl = discordLink.href.replace(/^https:\/\//, '')
 		font-size: 0.9375rem;
 		color: var(--neutral);
 	}
-
 </style>

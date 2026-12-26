@@ -14,18 +14,18 @@ const posts = await getPosts()
 			</p>
 
 			<ol>
-				{
-					posts.map((post) => (
-						<li>
-							<a class='post glass' href={`/blog/${post.id}`}>
-								<time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
-								<h2>{post.data.title}</h2>
-								<p>{getPostSnippet(post)}</p>
-								<span class='more'>Read more →</span>
-							</a>
-						</li>
-					))
-				}
+				{posts.map((post) => (
+					<li>
+						<a class='post glass' href={`/blog/${post.id}`}>
+							<time datetime={post.data.date.toISOString()}>
+								{formatPostDate(post.data.date)}
+							</time>
+							<h2>{post.data.title}</h2>
+							<p>{getPostSnippet(post)}</p>
+							<span class='more'>Read more →</span>
+						</a>
+					</li>
+				))}
 			</ol>
 		</div>
 	</main>
