@@ -35,7 +35,7 @@
 		"sharp": "0.35.5",
 		"typescript": "5.9.3",
 		"typescript-eslint": "8.72.2",
-		"wrangler": "4.158.0"
+		"wrangler": "4.177.0"
 	},
 	"packageManager": "bun@1.4.2"
 }
