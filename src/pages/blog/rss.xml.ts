@@ -23,7 +23,9 @@ export async function GET(context: APIContext) {
 				description: getPostSnippet(post),
 				// Feed readers resolve links against the feed, not the post, so make them absolute
 				content: html.replace(/(href|src)="([#/][^"]*)"/g, (_, attr, path) => {
-					const url = path.startsWith('#') ? `${link}${path}` : new URL(path, context.site).href
+					const url = path.startsWith('#')
+						? `${link}${path}`
+						: new URL(path, context.site).href
 					return `${attr}="${url}"`
 				}),
 				link,

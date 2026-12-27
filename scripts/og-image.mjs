@@ -28,7 +28,10 @@ const background = Buffer.from(`
 	</g>
 </svg>`)
 
-const logo = await sharp('public/jellifyGradient.svg', { density: 300 }).resize(84, 84).png().toBuffer()
+const logo = await sharp('public/jellifyGradient.svg', { density: 300 })
+	.resize(84, 84)
+	.png()
+	.toBuffer()
 
 // Round the screenshot's corners so it reads as a phone
 const phoneWidth = 300
@@ -59,6 +62,13 @@ await sharp(background)
 
 // iOS ignores transparency on touch icons, so give the logo a solid background with some padding
 await sharp({ create: { width: 180, height: 180, channels: 4, background: '#19181c' } })
-	.composite([{ input: await sharp('public/jellifyGradient.svg', { density: 300 }).resize(140, 140).png().toBuffer() }])
+	.composite([
+		{
+			input: await sharp('public/jellifyGradient.svg', { density: 300 })
+				.resize(140, 140)
+				.png()
+				.toBuffer(),
+		},
+	])
 	.png({ compressionLevel: 9 })
 	.toFile('public/apple-touch-icon.png')

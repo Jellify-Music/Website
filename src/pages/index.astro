@@ -67,16 +67,17 @@ const features = [
 		offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
 		downloadUrl: [storeLinks.ios.href, storeLinks.android.href],
 		sameAs: [GITHUB_LINK, storeLinks.ios.href, storeLinks.android.href],
-	}}
->
+	}}>
 	<main>
 		<section class='hero'>
 			<div class='hero-copy'>
 				<p class='eyebrow'>A free, open source player for Jellyfin</p>
-				<h1>Your music, <span>tangible</span></h1>
+				<h1>
+					Your music, <span>tangible</span>
+				</h1>
 				<p class='lede'>
-					Jellify brings your self-hosted music library to iOS and Android with an interface that feels
-					right at home next to the big streaming apps.
+					Jellify brings your self-hosted music library to iOS and Android with an
+					interface that feels right at home next to the big streaming apps.
 				</p>
 
 				<!-- Points at the download section until the script below detects a phone -->
@@ -85,8 +86,7 @@ const features = [
 					class='download glass-tinted'
 					href='#download'
 					data-ios-href={storeLinks.ios.href}
-					data-android-href={storeLinks.android.href}
-				>
+					data-android-href={storeLinks.android.href}>
 					<Icon class='platform-default' path={mdiDownload} />
 					<Icon class='platform-ios' path={storeLinks.ios.icon} />
 					<Icon class='platform-android' path={storeLinks.android.icon} />
@@ -118,15 +118,13 @@ const features = [
 		<section class='features' aria-labelledby='features-heading'>
 			<h2 id='features-heading'>Everything you want, nothing you don’t</h2>
 			<ul>
-				{
-					features.map((feature) => (
-						<li class='glass'>
-							<Icon path={feature.icon} />
-							<h3>{feature.title}</h3>
-							<p>{feature.body}</p>
-						</li>
-					))
-				}
+				{features.map((feature) => (
+					<li class='glass'>
+						<Icon path={feature.icon} />
+						<h3>{feature.title}</h3>
+						<p>{feature.body}</p>
+					</li>
+				))}
 			</ul>
 		</section>
 
@@ -135,50 +133,46 @@ const features = [
 			<p class='section-lede'>Free on both app stores, with no ads or in-app purchases.</p>
 
 			<ul class='stores'>
-				{
-					Object.values(storeLinks).map((store) => (
-						<li>
-							<a class='store glass' href={store.href}>
-								<Icon path={store.icon} />
-								<span>
-									<strong>{store.label}</strong>
-									<small>{store.description}</small>
-								</span>
-							</a>
-						</li>
-					))
-				}
+				{Object.values(storeLinks).map((store) => (
+					<li>
+						<a class='store glass' href={store.href}>
+							<Icon path={store.icon} />
+							<span>
+								<strong>{store.label}</strong>
+								<small>{store.description}</small>
+							</span>
+						</a>
+					</li>
+				))}
 			</ul>
 
 			<h3>Other ways to download</h3>
 			<ul class='alternatives'>
-				{
-					alternativeDownloads.map((link) => (
-						<li>
-							<a class='glass' href={link.href}>
-								<Icon path={link.icon} />
-								<span>
-									<strong>{link.label}</strong>
-									<small>{link.description}</small>
-								</span>
-							</a>
-						</li>
-					))
-				}
+				{alternativeDownloads.map((link) => (
+					<li>
+						<a class='glass' href={link.href}>
+							<Icon path={link.icon} />
+							<span>
+								<strong>{link.label}</strong>
+								<small>{link.description}</small>
+							</span>
+						</a>
+					</li>
+				))}
 			</ul>
 		</section>
 
-		{
-			latestPost && (
-				<section class='latest' aria-label='Latest blog post'>
-					<a class='glass' href={`/blog/${latestPost.id}`}>
-						<span class='eyebrow'>From the blog · {formatPostDate(latestPost.data.date)}</span>
-						<strong>{latestPost.data.title}</strong>
-						<Icon path={mdiArrowRight} />
-					</a>
-				</section>
-			)
-		}
+		{latestPost && (
+			<section class='latest' aria-label='Latest blog post'>
+				<a class='glass' href={`/blog/${latestPost.id}`}>
+					<span class='eyebrow'>
+						From the blog · {formatPostDate(latestPost.data.date)}
+					</span>
+					<strong>{latestPost.data.title}</strong>
+					<Icon path={mdiArrowRight} />
+				</a>
+			</section>
+		)}
 	</main>
 
 	<footer>
@@ -186,13 +180,11 @@ const features = [
 			Jellify is <a href={GITHUB_LINK}>MIT licensed</a> and built by volunteers.
 		</p>
 		<ul>
-			{
-				navLinks.map((link) => (
-					<li>
-						<a href={link.href}>{link.label}</a>
-					</li>
-				))
-			}
+			{navLinks.map((link) => (
+				<li>
+					<a href={link.href}>{link.label}</a>
+				</li>
+			))}
 		</ul>
 	</footer>
 </Layout>
@@ -201,7 +193,9 @@ const features = [
 	// Send phones straight to their storefront. iPadOS reports a desktop Mac user agent, so check for touch too
 	const button = document.getElementById('download-button')
 	const userAgent = navigator.userAgent
-	const isIOS = /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1)
+	const isIOS =
+		/iPhone|iPad|iPod/.test(userAgent) ||
+		(/Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1)
 	const isAndroid = /Android/.test(userAgent)
 	const platform = isIOS ? 'ios' : isAndroid ? 'android' : null
 

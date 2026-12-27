@@ -1,5 +1,18 @@
 import type { Link } from '../types'
-import { mdiApple, mdiGooglePlay, mdiShieldAccount, mdiChat, mdiEmailOutline, mdiBugOutline, mdiPost, mdiAirplane, mdiPackageDown, mdiAutorenew, mdiCellphoneArrowDown, mdiCodeTags } from '@mdi/js'
+import {
+	mdiApple,
+	mdiGooglePlay,
+	mdiShieldAccount,
+	mdiChat,
+	mdiEmailOutline,
+	mdiBugOutline,
+	mdiPost,
+	mdiAirplane,
+	mdiPackageDown,
+	mdiAutorenew,
+	mdiCellphoneArrowDown,
+	mdiCodeTags,
+} from '@mdi/js'
 
 export const GPLAY_LINK = 'https://play.google.com/store/apps/details?id=com.cosmonautical.jellify'
 
@@ -41,7 +54,8 @@ export const discordLink = {
 	label: 'Discord',
 	icon: mdiChat,
 	href: DISCORD_LINK,
-	description: 'Ask questions, get help setting up, share feedback, and hear about new releases first.',
+	description:
+		'Ask questions, get help setting up, share feedback, and hear about new releases first.',
 } satisfies Link
 
 export const issuesLink = {
@@ -83,12 +97,14 @@ export const alternativeDownloads: Link[] = [
 		label: 'Obtainium',
 		icon: mdiAutorenew,
 		href: 'https://github.com/ImranR98/Obtainium',
-		description: "Add Jellify's GitHub repo as a source to pick up each Android release automatically.",
+		description:
+			"Add Jellify's GitHub repo as a source to pick up each Android release automatically.",
 	},
 	{
 		label: 'AltStore',
 		icon: mdiCellphoneArrowDown,
 		href: 'https://altstore.io',
-		description: 'Sideload the IPA from GitHub Releases with AltStore or your favorite utility.',
+		description:
+			'Sideload the IPA from GitHub Releases with AltStore or your favorite utility.',
 	},
 ]

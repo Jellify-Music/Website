@@ -5,7 +5,10 @@ import { getStarCount, openSourceProjects } from '@/config/openSource'
 import Layout from '../layouts/Layout.astro'
 
 const projects = await Promise.all(
-	openSourceProjects.map(async (project) => ({ ...project, stars: await getStarCount(project.repo) })),
+	openSourceProjects.map(async (project) => ({
+		...project,
+		stars: await getStarCount(project.repo),
+	})),
 )
 ---
 
@@ -14,61 +17,61 @@ const projects = await Promise.all(
 		<header>
 			<h1>Proudly open source</h1>
 			<p class='lede'>
-				Jellify is free and open source, along with the libraries we built to make it. Take a look, file
-				an issue, or send a pull request.
+				Jellify is free and open source, along with the libraries we built to make it. Take
+				a look, file an issue, or send a pull request.
 			</p>
 		</header>
 
-		{
-			projects.map((project) => (
-				<section class='glass' id={project.id} aria-labelledby={`${project.id}-heading`}>
-					<div class='title'>
-						<Icon path={project.icon} />
-						<h2 id={`${project.id}-heading`}>{project.name}</h2>
-					</div>
+		{projects.map((project) => (
+			<section class='glass' id={project.id} aria-labelledby={`${project.id}-heading`}>
+				<div class='title'>
+					<Icon path={project.icon} />
+					<h2 id={`${project.id}-heading`}>{project.name}</h2>
+				</div>
 
-					{project.paragraphs.map((paragraph) => (
-						<p>{paragraph}</p>
-					))}
+				{project.paragraphs.map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
 
-					<ul>
-						{project.website && (
-							<li>
-								<a href={project.website}>
-									<Icon path={mdiWeb} />
-									Website
-								</a>
-							</li>
-						)}
-
+				<ul>
+					{project.website && (
 						<li>
-							<a href={project.repo} aria-label={project.stars && `GitHub, ${project.stars} stars`}>
-								<Icon path={mdiGithub} />
-								GitHub
-								{project.stars && (
-									<span class='stars'>
-										<Icon path={mdiStar} />
-										{project.stars}
-									</span>
-								)}
+							<a href={project.website}>
+								<Icon path={mdiWeb} />
+								Website
 							</a>
 						</li>
-						{project.npm && (
-							<li>
-								<a href={`https://www.npmjs.com/package/${project.npm}`}>
-									<Icon path={mdiNpm} />
-									<code>{project.npm}</code>
-								</a>
-							</li>
-						)}
-						<li class='license'>
-							<Icon path={mdiScaleBalance} />
-							{project.license} license
+					)}
+
+					<li>
+						<a
+							href={project.repo}
+							aria-label={project.stars && `GitHub, ${project.stars} stars`}>
+							<Icon path={mdiGithub} />
+							GitHub
+							{project.stars && (
+								<span class='stars'>
+									<Icon path={mdiStar} />
+									{project.stars}
+								</span>
+							)}
+						</a>
+					</li>
+					{project.npm && (
+						<li>
+							<a href={`https://www.npmjs.com/package/${project.npm}`}>
+								<Icon path={mdiNpm} />
+								<code>{project.npm}</code>
+							</a>
 						</li>
-					</ul>
-				</section>
-			))
-		}
+					)}
+					<li class='license'>
+						<Icon path={mdiScaleBalance} />
+						{project.license} license
+					</li>
+				</ul>
+			</section>
+		))}
 	</main>
 </Layout>
 
@@ -157,7 +160,9 @@ const projects = await Promise.all(
 		color: var(--color);
 		font-weight: 600;
 		text-decoration: none;
-		transition: color 150ms ease, background-color 150ms ease;
+		transition:
+			color 150ms ease,
+			background-color 150ms ease;
 	}
 
 	ul a:hover,

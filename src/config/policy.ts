@@ -1,4 +1,3 @@
-
 /**
  * The effective date of the privacy policy.
  */
