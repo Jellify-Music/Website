@@ -1,4 +1,11 @@
-import { mdiCellphone, mdiPlayCircleOutline, mdiTuneVertical } from '@mdi/js'
+import {
+	mdiCellphone,
+	mdiMessageAlertOutline,
+	mdiPaletteOutline,
+	mdiPlayCircleOutline,
+	mdiShapeOutline,
+	mdiTuneVertical,
+} from '@mdi/js'
 import { GITHUB_LINK } from '.'
 
 export type OpenSourceProject = {
@@ -21,7 +28,7 @@ export const openSourceProjects: OpenSourceProject[] = [
 		license: 'MIT',
 		repo: GITHUB_LINK,
 		paragraphs: [
-			'The Jellify app itself: a cross-platform music player for Jellyfin built with React Native, running on iOS, Android, CarPlay, and Android Auto.',
+			'The Jellify app itself: a cross-platform music player for Jellyfin built with NitroUI, running on iOS, Android, CarPlay, and Android Auto.',
 			'Bug reports, feature ideas, and pull requests are all welcome.',
 		],
 	},
@@ -47,6 +54,41 @@ export const openSourceProjects: OpenSourceProject[] = [
 		npm: '@jellify-music/react-native-reanimated-slider',
 		paragraphs: [
 			'The slider used for seeking and settings in Jellify. Powered by Reanimated and Gesture Handler, it supports tap and pan gestures, horizontal and vertical orientations, and step intervals that snap to fixed values.',
+		],
+	},
+	{
+		id: 'nitro-ui-toasts',
+		name: 'NitroUI Toasts',
+		icon: mdiMessageAlertOutline,
+		license: 'MIT',
+		repo: 'https://github.com/anultravioletaurora/nitro-ui-toasts',
+		website: 'https://anultravioletaurora.github.io/nitro-ui-toasts/',
+		npm: 'nitro-ui-toasts',
+		paragraphs: [
+			'Native, themeable toast notifications for NitroUI. Swift and Kotlin handle presentation, animation, haptics, and accessibility, while JavaScript provides the API and theme configuration.',
+		],
+	},
+	{
+		id: 'nitro-ui-vector-icons',
+		name: 'NitroUI Vector Icons',
+		icon: mdiShapeOutline,
+		license: 'MIT',
+		repo: 'https://github.com/anultravioletaurora/nitro-ui-vector-icons',
+		website: 'https://anultravioletaurora.github.io/nitro-ui-vector-icons/',
+		paragraphs: [
+			'Icon packs for NitroUI, including Material Design Icons, Lucide, Phosphor, Tabler, and more. Every icon ships as a font glyph component and as an SVG for tab bars and images.',
+		],
+	},
+	{
+		id: 'dorisha',
+		name: 'Dorisha',
+		icon: mdiPaletteOutline,
+		license: 'MIT',
+		repo: 'https://github.com/anultravioletaurora/Dorisha',
+		website: 'https://anultravioletaurora.github.io/Dorisha/',
+		npm: 'dorisha',
+		paragraphs: [
+			'Themes, colors, fonts, native materials, and accessibility for NitroUI apps, all from one config. Built on Unistyles.',
 		],
 	},
 ]
